@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Monthsary Memories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="surprise-body page-fade-in">
+
+  <h1>Our Monthsary Memories ♡</h1>
+  <div class="subtitle">Let's look through our 12monthsaries together my little darling💗♡</div>
+
+  <div class="timeline">
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/1m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">1m — our beginning 💗</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/2m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">2m — our first trip together 💕</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/3m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">3m — more memories with you ♡</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/4m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">4m — sweetest moments 🩷</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/5m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">5m — happy 5m darling 💞</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/6m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">6m — halfway to 1 year 🤍</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/7m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">7m — lucky to have you 🌷</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/8m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">8m — beautiful moments 💐</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/9m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">9m — our happiness grows 🥺💗</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/10m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">10m — double digits baby 💘</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/11m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">11m — one more to go 💞</p>
+    </div>
+
+    <div class="month-block">
+      <video muted loop controls>
+        <source src="vdo/12m.mp4" type="video/mp4">
+      </video>
+      <p class="caption">12m — our first anniversary 🩵✨</p>
+    </div>
+
+  </div>
+
+  <button class="back-btn" onclick="location.href='surprise.html'">← Back</button>
+
+  <!-- Autoplay when visible -->
+  <script>
+    (function () {
+      const videos = document.querySelectorAll(".month-block video");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const vid = entry.target;
+            if (entry.isIntersecting) vid.play();
+            else vid.pause();
+          });
+        }, { threshold: 0.5 });
+
+        videos.forEach(video => observer.observe(video));
+      }
+    })();
+  </script>
+
+</body>
+</html>

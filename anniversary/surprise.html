@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu of Our Love N.K</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="surprise-body page-fade-in">
+
+  <h1>Menu of Our Love</h1>
+  <div class="subtitle">♡ Thank you for loving me for 1 beautiful year ♡</div>
+
+  <div class="grid">
+    <!-- Memories -->
+    <div class="card soft-card" onclick="openSection('memories')">
+      <img src="img/camera.png" alt="Memories">
+      <h2>Our Memories</h2>
+      <p>Every precious moment with my love ❤️</p>
+      <div class="heart">♡</div>
+    </div>
+
+    <!-- Love Calendar -->
+    <div class="card soft-card" onclick="openSection('calendar')">
+      <img src="img/calender.png" alt="Calendar">
+      <h2>Love Calendar</h2>
+      <p>Counting every day I get to be yours 💕</p>
+      <div class="heart">♡</div>
+    </div>
+
+    <!-- Open When Letters (was Love Puzzle) -->
+    <div class="card soft-card" onclick="openSection('openwhen')">
+      <img src="img/lovepuzzle.png" alt="Open When Letters">
+      <h2>Open When Letters</h2>
+      <p>Little letters for different moments, just for you 💌</p>
+      <div class="heart">♡</div>
+    </div>
+
+    <!-- Love Notes -->
+    <div class="card soft-card" onclick="openSection('notes')">
+      <img src="img/lovenote.png" alt="Love Notes">
+      <h2>Love Notes</h2>
+      <p>Our 1-year anniversary letter from my heart to you 💖</p>
+      <div class="heart">♡</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    More pages coming soon… <br>
+    Always remember: <br>
+    you are my favourite person in the whole world ♡
+  </div>
+
+  <script>
+    function openSection(type) {
+      // fade-out animation
+      document.body.classList.add("page-fade-out");
+
+      setTimeout(() => {
+        if (type === "memories") location.href = "memories.html";
+        if (type === "calendar") location.href = "calendar.html";
+        if (type === "openwhen") location.href = "OpenWhenLetters.html";
+        if (type === "notes")    location.href = "notes.html";
+      }, 500);
+    }
+  </script>
+
+</body>
+</html>

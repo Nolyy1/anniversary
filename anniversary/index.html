@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Anniversary 1 Year</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="index-body">
+
+  <div class="heart-container">
+    <img src="img/heart.png" alt="Heart" class="index-heart-img"/>
+    <h1>Happy 1st Anniversary, my Darling ♡</h1>
+    <p>There’s a little gift I made just for you.</p>
+    <button onclick="location.href='lock.html'">Open the surprise</button>
+    <div class="tiny-text">Made with love by you 💗</div>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart improved';
+      heart.textContent = '♡';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 6 + Math.random() * 4 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(createHeart, 600);
+  </script>
+
+</body>
+</html>

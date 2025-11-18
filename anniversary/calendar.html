@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="surprise-body page-fade-in">
+
+  <h1>Love Calendar ♡</h1>
+  <div class="subtitle">Counting how long I’ve been yours 💕</div>
+
+  <!-- Days Together Box -->
+  <div class="content-box">
+    <h2 id="days"></h2>
+    <p>This is how long we've been together 🥺❤️</p>
+  </div>
+
+  <!-- Anniversary HTML Calendar -->
+  <div class="anniv-calendar">
+    <div class="anniv-month-label" id="anniv-month-label"></div>
+
+    <div class="heart-line">
+      <span class="heart-symbol">♡</span>
+    </div>
+
+    <div class="anniv-weekdays">
+      <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+    </div>
+
+    <div class="anniv-days" id="anniv-days"></div>
+  </div>
+
+  <button class="back-btn" onclick="location.href='surprise.html'">← Back</button>
+
+  <!-- JS Section -->
+  <script>
+    /* ==========================================
+       DAYS TOGETHER COUNTER
+    ========================================== */
+
+    // 👉 SET YOUR REAL START DATE HERE
+    const startDate = new Date("2024-12-12");
+
+    const today = new Date();
+    const diffTime = Math.abs(today - startDate);
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    document.getElementById("days").textContent = diffDays + " days together ♡";
+
+
+
+    /* ==========================================
+       ANNIVERSARY CALENDAR
+    ========================================== */
+
+    // 👉 SET YOUR 1-YEAR ANNIVERSARY DATE HERE
+    // Month is 0-based → (11 = December)
+    const anniversary = new Date(2024, 11, 12); // 12 December 2024 (your 1-year date)
+
+    const monthNames = [
+      "January","February","March","April","May","June",
+      "July","August","September","October","November","December"
+    ];
+
+    const monthLabel = document.getElementById("anniv-month-label");
+    const daysContainer = document.getElementById("anniv-days");
+
+    const year = anniversary.getFullYear();
+    const month = anniversary.getMonth();
+
+    // Display "December 2024"
+    monthLabel.textContent = monthNames[month] + " " + year;
+
+    // First weekday of the month
+    const firstDay = new Date(year, month, 1).getDay();
+
+    // Days in this month
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    // Add empty spaces before day 1
+    for (let i = 0; i < firstDay; i++) {
+      const empty = document.createElement("span");
+      empty.classList.add("empty");
+      daysContainer.appendChild(empty);
+    }
+
+    // Fill real days + circle anniversary date
+    for (let d = 1; d <= totalDays; d++) {
+      const day = document.createElement("span");
+      day.textContent = d;
+
+      if (d === anniversary.getDate()) {
+        day.classList.add("anniv-day");
+      }
+
+      daysContainer.appendChild(day);
+    }
+  </script>
+
+</body>
+</html>
