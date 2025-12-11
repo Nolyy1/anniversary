@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open When Letters</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="surprise-body page-fade-in">
+
+  <h1>Open When… ♡</h1>
+  <div class="subtitle">Little letters for different moments, just for you 💌</div>
+
+  <!-- Grid of "Open When" cards -->
+  <div class="openwhen-grid">
+    <button class="open-card" data-letter="sad">
+      <span class="open-title">Open when you’re sad</span>
+      <span class="open-emoji">🌧️🤍</span>
+    </button>
+
+    <button class="open-card" data-letter="miss">
+      <span class="open-title">Open when you miss me</span>
+      <span class="open-emoji">🧸💭</span>
+    </button>
+
+    <button class="open-card" data-letter="cant-sleep">
+      <span class="open-title">Open when you can’t sleep</span>
+      <span class="open-emoji">🌙😴</span>
+    </button>
+
+    <button class="open-card" data-letter="insecure">
+      <span class="open-title">Open when you feel insecure</span>
+      <span class="open-emoji">🫂💗</span>
+    </button>
+
+    <button class="open-card" data-letter="argue">
+      <span class="open-title">Open when we argue</span>
+      <span class="open-emoji">🥺🩹</span>
+    </button>
+
+    <button class="open-card" data-letter="stress">
+      <span class="open-title">Open when you’re stressed</span>
+      <span class="open-emoji">📚💆🏻‍♀️</span>
+    </button>
+
+    <button class="open-card" data-letter="unloved">
+      <span class="open-title">Open when you feel unloved</span>
+      <span class="open-emoji">💔💖</span>
+    </button>
+
+    <button class="open-card" data-letter="random">
+      <span class="open-title">Open just because</span>
+      <span class="open-emoji">🎀💌</span>
+    </button>
+  </div>
+
+  <button class="back-btn" onclick="location.href='surprise.html'">← Back to Menu</button>
+
+  <!-- Modal -->
+  <div class="open-modal" id="open-modal">
+    <div class="open-modal-inner">
+      <button class="open-close" id="open-close">×</button>
+      <h2 id="open-modal-title"></h2>
+      <div class="open-modal-body" id="open-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Letters content (in your voice)
+    const letters = {
+      sad: {
+        title: "When you’re sad 🫂",
+        body: `
+          <p>My little princess, if you’re opening this because you’re sad, come here and let me hug you in words first. 🫂🤍</p>
+          <p>I wish I could be right next to you, holding your hand, wiping your tears and telling you that it’s going to be okay. Whatever made you sad today, I’m on your side — always.</p>
+          <p>Please remember you’re never alone. You have me. You have my heart. You have someone who loves you so much and thinks you’re the most precious person in this whole world.</p>
+          <p>Take a deep breath, drink a bit of water, rest your mind. Then text me or call me, okay? I’ll always try my best to make you smile again. I love you so much, my pov mea. 🩷</p>
+        `
+      },
+      miss: {
+        title: "When you miss me 🧸",
+        body: `
+          <p>If you’re missing me right now, just know I’m definitely missing you too. Maybe even more. 🥺💘</p>
+          <p>Close your eyes for a bit and imagine my arms around you, my chin on your shoulder, and me whispering, “I’m here, bbee. I’m not going anywhere.”</p>
+          <p>No matter how far we are or how busy life gets, my heart is always beside you. You are my favorite place to be, and I can’t wait for the next time I get to hold you for real.</p>
+          <p>Until then, keep this in your heart: you are loved, wanted, and always, always chosen by me. 🧸🤍</p>
+        `
+      },
+      "cant-sleep": {
+        title: "When you can’t sleep 🌙",
+        body: `
+          <p>Hello my little night owl. If you can’t sleep, maybe your mind is too loud right now. Let’s slow it down together. 🌙</p>
+          <p>Imagine we’re lying down, lights off, you resting on my chest, listening to my heartbeat while I play with your hair gently.</p>
+          <p>You don’t have to fix everything tonight. You don’t have to overthink everything. For now, just breathe, relax your shoulders, and let yourself rest. The world can wait till tomorrow.</p>
+          <p>Even if you can’t fall asleep yet, please remember that someone out there loves you more than anything — and that someone is me. Good night, bbee. I love you. 😚💤</p>
+        `
+      },
+      insecure: {
+        title: "When you feel insecure 🫂💗",
+        body: `
+          <p>My love, if you’re feeling insecure, please read this slowly. 🥺</p>
+          <p>You are enough. You are more than enough. You’re beautiful, inside and out — even on the days you don’t believe it.</p>
+          <p>I didn’t fall for you by accident. I chose you. Your laugh, your eyes, your kindness, your chaos, your softness, your little habits — all of it. I love you not just when you’re confident, but especially when you’re unsure, because that’s when you need love the most.</p>
+          <p>No one could ever replace you. You are my one and only. Please don’t be too harsh on yourself, bbee. Let me be the one who reminds you how amazing you are. 💖</p>
+        `
+      },
+      argue: {
+        title: "When we argue 🩹",
+        body: `
+          <p>If we argued and you’re reading this, first of all: I’m sorry we hurt each other. I hate it when we fight. 🥺</p>
+          <p>No matter how big or small the argument is, please remember this: I never stop loving you. Not even for a second.</p>
+          <p>Sometimes we say things badly, sometimes we misunderstand, sometimes our feelings are too strong. But I would always rather fix it with you than be without you.</p>
+          <p>We’re on the same team, my love. Let’s calm down, talk gently, listen to each other, and choose each other again like we always do. I love you so much, and I’m not going anywhere. 🤍</p>
+        `
+      },
+      stress: {
+        title: "When you’re stressed 📚",
+        body: `
+          <p>Bbee, I know life can feel heavy sometimes — school, work, people, everything. If you’re stressed, come rest in my words for a moment. 💆🏻‍♀️</p>
+          <p>You’ve been trying so hard, maybe more than anyone sees. I’m really proud of you, even if you haven’t finished everything yet. Progress is still progress.</p>
+          <p>Please don’t forget to take care of yourself too: drink water, eat something, stretch a bit. You don’t have to be perfect. You just have to be you — and that’s already enough for me.</p>
+          <p>Whatever happens, I’ll always be cheering for you on the side, clapping like a crazy person because I believe in you that much. You’re doing amazing, my love. 💖</p>
+        `
+      },
+      unloved: {
+        title: "When you feel unloved 💔💖",
+        body: `
+          <p>If you ever feel unloved, please know that your heart is wrong this time. Because there is someone who loves you more than you can imagine — me. 🥺</p>
+          <p>I love you in the quiet moments when you’re not texting me. I love you when you’re sleeping, when you’re busy, when you’re moody, when you’re tired. I love you on good days and bad days.</p>
+          <p>You are not “too much”, you are not “not enough”. You are exactly the one my heart chose, and I wouldn’t trade you for anything in this world.</p>
+          <p>So when that feeling comes, come read this again and remember: you are deeply, deeply loved by me. Forever. 💘</p>
+        `
+      },
+      random: {
+        title: "Open just because 🎀",
+        body: `
+          <p>Maybe you opened this because you were curious, or bored, or you just wanted a little extra love today — either way, I’m glad you’re here. 🥰</p>
+          <p>I just want to remind you that you’re the best thing that has ever happened to me. I’m so grateful that out of everyone in this world, I get to call <em>you</em> my girlfriend.</p>
+          <p>Thank you for loving me, for staying with me, for growing with me, for being my little princess, my pov mea, my everything.</p>
+          <p>No special reason. I just love you. Today. Tomorrow. Always. 💗</p>
+        `
+      }
+    };
+
+    const modal = document.getElementById("open-modal");
+    const modalTitle = document.getElementById("open-modal-title");
+    const modalBody = document.getElementById("open-modal-body");
+    const closeBtn = document.getElementById("open-close");
+
+    document.querySelectorAll(".open-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const key = card.getAttribute("data-letter");
+        const letter = letters[key];
+        if (!letter) return;
+
+        modalTitle.textContent = letter.title;
+        modalBody.innerHTML = letter.body;
+        modal.classList.add("show");
+      });
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.classList.remove("show");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("show");
+      }
+    });
+  </script>
+
+</body>
+</html>

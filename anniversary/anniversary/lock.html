@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter Password</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lock-body">
+
+  <div id="hearts" class="hearts"></div>
+
+  <div class="container">
+    <div class="lock-wrapper enhanced-shadow">
+
+      <div class="left-image">
+        <img src="img/couplephoto.png" alt="Couple Photo" class="photo-smooth">
+      </div>
+
+      <div class="lock-screen">
+        <img src="img/bow.png" alt="Bow" width="65" class="bow-img">
+
+        <h2 class="lock-title">My Lock</h2>
+        <p class="lock-desc">Please kindly enter the password, my little princess.</p>
+        <div class="hint">(Only you know this code ♡)</div>
+
+        <!-- New sound hint text -->
+        <div class="sound-hint" id="sound-hint">
+          Tap anywhere to turn on the music 🎧💗
+        </div>
+
+        <label for="password" class="visually-hidden">Password</label>
+        <input type="password" id="password" maxlength="4" readonly placeholder="••••">
+
+        <div class="keypad fade-in">
+          <div>
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+          </div>
+          <div>
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+          </div>
+          <div>
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+          </div>
+          <div>
+            <button onclick="press('0')">0</button>
+            <button onclick="backspace()">⌫</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Autoplay + muted (will fade in after first tap) -->
+  <audio id="bgm" src="audio/yung kai - blue (Lyrics).mp3" autoplay loop muted></audio>
+
+  <!-- Little music pill in corner -->
+  <div class="audio-indicator" id="audio-indicator">
+    <span class="audio-dot"></span>
+    <span class="audio-text">Music</span>
+  </div>
+
+  <script>
+    let input = '';
+    const correct = '1212';
+
+    const bgm = document.getElementById('bgm');
+    const soundHint = document.getElementById('sound-hint');
+    const audioIndicator = document.getElementById('audio-indicator');
+
+    // Try to start playback (some browsers will only start once ready)
+    bgm.play().catch(() => { /* ignored, will start on first tap anyway */ });
+
+    // Fade in volume after first user interaction
+    let volumeFaded = false;
+
+    document.addEventListener('click', () => {
+      if (!volumeFaded) {
+        volumeFaded = true;
+
+        bgm.muted = false;
+        let vol = 0;
+        bgm.volume = 0;
+
+        const fade = setInterval(() => {
+          if (vol < 1) {
+            vol += 0.05;
+            bgm.volume = vol;
+          } else {
+            clearInterval(fade);
+          }
+        }, 150);
+
+        // Hide hint text
+        if (soundHint) {
+          soundHint.classList.add('sound-hint-hidden');
+        }
+
+        // Turn on glow for music indicator
+        document.body.classList.add('audio-on');
+      }
+    });
+
+    function press(num) {
+      if (input.length < 4) {
+        input += num;
+        document.getElementById('password').value = '*'.repeat(input.length);
+      }
+      if (input.length === 4) {
+        if (input === correct) {
+          document.body.classList.add("fade-out");
+          setTimeout(() => window.location.href = "surprise.html", 700);
+        } else {
+          alert('Wrong password, try again my love 🥹');
+          input = '';
+          document.getElementById('password').value = '';
+        }
+      }
+    }
+
+    function backspace() {
+      input = input.slice(0, -1);
+      document.getElementById('password').value = '*'.repeat(input.length);
+    }
+
+    function createHearts() {
+      const container = document.getElementById('hearts');
+      const heart = document.createElement('div');
+      heart.classList.add('heart', 'soft');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+      heart.textContent = '❤';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHearts, 650);
+  </script>
+
+</body>
+</html>
